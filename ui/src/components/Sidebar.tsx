@@ -1,0 +1,134 @@
+import {
+  Inbox,
+  CircleDot,
+  Target,
+  LayoutDashboard,
+  DollarSign,
+  History,
+  Search,
+  SquarePen,
+  Network,
+  Settings,
+  Webhook,
+  Sparkles,
+  LayoutTemplate,
+  Crown,
+} from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { SidebarSection } from "./SidebarSection";
+import { SidebarNavItem } from "./SidebarNavItem";
+import { SidebarProjects } from "./SidebarProjects";
+import { SidebarAgents } from "./SidebarAgents";
+import { useDialog } from "../context/DialogContext";
+import { useCompany } from "../context/CompanyContext";
+import { useInboxDismiss } from "../context/InboxDismissContext";
+import { sidebarBadgesApi } from "../api/sidebarBadges";
+import { heartbeatsApi } from "../api/heartbeats";
+import { queryKeys } from "../lib/queryKeys";
+import { Link } from "@/lib/router";
+import { Button } from "@/components/ui/button";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+
+export function Sidebar() {
+  const { t } = useTranslation();
+  const { openNewTask } = useDialog();
+  const { selectedCompanyId, selectedCompany } = useCompany();
+  const { data: sidebarBadges } = useQuery({
+    queryKey: queryKeys.sidebarBadges(selectedCompanyId!),
+    queryFn: () => sidebarBadgesApi.get(selectedCompanyId!),
+    enabled: !!selectedCompanyId,
+  });
+  const { data: liveRuns } = useQuery({
+    queryKey: queryKeys.liveRuns(selectedCompanyId!),
+    queryFn: () => heartbeatsApi.liveRunsForCompany(selectedCompanyId!),
+    enabled: !!selectedCompanyId,
+    refetchInterval: 10_000,
+  });
+  const liveRunCount = liveRuns?.length ?? 0;
+  const { effectiveNewCount, effectiveHasFailedRuns } = useInboxDismiss();
+  // When the Inbox page is mounted it pushes the accurate count; otherwise fall back to the server badge.
+  const inboxBadge = effectiveNewCount ?? sidebarBadges?.inbox ?? 0;
+  const hasFailedRuns = effectiveHasFailedRuns ?? (sidebarBadges?.failedRuns ?? 0) > 0;
+
+  function openSearch() {
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }));
+  }
+
+  return (
+    <aside className="w-60 h-full min-h-0 border-r border-border bg-background flex flex-col">
+      {/* Top bar: Company name (bold) + Search — aligned with top sections (no visible border) */}
+      <div className="flex items-center gap-1 px-3 h-12 shrink-0">
+        {selectedCompany?.brandColor && (
+          <div
+            className="w-4 h-4 rounded-sm shrink-0 ml-1"
+            style={{ backgroundColor: selectedCompany.brandColor }}
+          />
+        )}
+        <span className="flex-1 text-sm font-bold text-foreground truncate pl-1">
+          {selectedCompany?.name ?? t("nav.selectCompany")}
+        </span>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          className="text-muted-foreground shrink-0"
+          onClick={openSearch}
+        >
+          <Search className="h-4 w-4" />
+        </Button>
+      </div>
+
+      <nav className="flex-1 min-h-0 overflow-y-auto scrollbar-auto-hide flex flex-col gap-4 px-3 py-2">
+        <div className="flex flex-col gap-0.5">
+          {/* New Task button aligned with nav items */}
+          <button
+            onClick={() => openNewTask()}
+            className="flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium text-muted-foreground hover:bg-accent/50 hover:text-foreground transition-colors"
+          >
+            <SquarePen className="h-4 w-4 shrink-0" />
+            <span className="truncate">{t("nav.newTask")}</span>
+          </button>
+          <SidebarNavItem to="/dashboard" label={t("nav.dashboard")} icon={LayoutDashboard} liveCount={liveRunCount} />
+          <SidebarNavItem
+            to="/inbox"
+            label={t("nav.inbox")}
+            icon={Inbox}
+            badge={inboxBadge || undefined}
+            badgeTone={hasFailedRuns ? "danger" : "default"}
+            alert={hasFailedRuns}
+          />
+        </div>
+
+        <SidebarSection label={t("nav.goals")}>
+          <SidebarNavItem to="/goals" label={t("nav.goals")} icon={Target} />
+        </SidebarSection>
+
+        <SidebarProjects />
+
+        <SidebarNavItem to="/tasks" label={t("nav.allTasks")} icon={CircleDot} />
+
+        <SidebarAgents />
+
+        <SidebarSection label={t("nav.sectionCompany")}>
+          <SidebarNavItem to="/org" label={t("nav.org")} icon={Network} />
+          <SidebarNavItem to="/costs" label={t("nav.costs")} icon={DollarSign} />
+          <SidebarNavItem to="/activity" label={t("nav.activity")} icon={History} />
+          <SidebarNavItem to="/company/skills" label={t("nav.skills")} icon={Sparkles} />
+          <SidebarNavItem to="/company/webhooks" label={t("nav.webhooks")} icon={Webhook} />
+          <SidebarNavItem to="/company/templates" label={t("nav.templates")} icon={LayoutTemplate} />
+          <SidebarNavItem to="/company/settings" label={t("nav.settings")} icon={Settings} />
+        </SidebarSection>
+      </nav>
+      <div className="border-t border-border px-3 py-2">
+        <div className="flex items-center gap-1">
+          <LanguageSwitcher className="flex-1 min-w-0" />
+          <Link to="/app/settings" title={t("nav.appSettings")}>
+            <Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground shrink-0">
+              <Crown className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </aside>
+  );
+}
