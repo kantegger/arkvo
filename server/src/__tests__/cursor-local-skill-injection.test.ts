@@ -40,12 +40,9 @@ describe("cursor local adapter skill injection", () => {
 
     const injectedA = path.join(skillsHome, "arkvo");
     const injectedB = path.join(skillsHome, "arkvo-create-agent");
-    expect((await fs.lstat(injectedA)).isSymbolicLink()).toBe(true);
-    expect((await fs.lstat(injectedB)).isSymbolicLink()).toBe(true);
-    expect(await fs.realpath(injectedA)).toBe(await fs.realpath(path.join(skillsDir, "arkvo")));
-    expect(await fs.realpath(injectedB)).toBe(
-      await fs.realpath(path.join(skillsDir, "arkvo-create-agent")),
-    );
+    // Default linkSkill uses fs.cp (recursive copy), not symlink
+    expect((await fs.lstat(injectedA)).isDirectory()).toBe(true);
+    expect((await fs.lstat(injectedB)).isDirectory()).toBe(true);
     expect(logs.some((line) => line.includes('Injected Cursor skill "arkvo"'))).toBe(true);
     expect(logs.some((line) => line.includes('Injected Cursor skill "arkvo-create-agent"'))).toBe(true);
   });
@@ -67,7 +64,7 @@ describe("cursor local adapter skill injection", () => {
 
     expect((await fs.lstat(existingTarget)).isDirectory()).toBe(true);
     expect(await fs.readFile(path.join(existingTarget, "keep.txt"), "utf8")).toBe("keep");
-    expect((await fs.lstat(path.join(skillsHome, "arkvo-create-agent"))).isSymbolicLink()).toBe(true);
+    expect((await fs.lstat(path.join(skillsHome, "arkvo-create-agent"))).isDirectory()).toBe(true);
   });
 
   it("logs per-skill link failures and continues without throwing", async () => {

@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "@/lib/router";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, Plus, CircleDot, Info } from "lucide-react";
+import { ChevronRight, Plus, CircleDot, Info, FileText } from "lucide-react";
 import {
   DndContext,
   PointerSensor,
@@ -110,6 +110,19 @@ function SortableProjectItem({
           >
             <CircleDot className="h-3 w-3 shrink-0" />
             <span>{t("nav.tasks")}</span>
+          </NavLink>
+          <NavLink
+            to={`/projects/${routeRef}/files`}
+            onClick={() => { if (isMobile) setSidebarOpen(false); }}
+            className={({ isActive: subActive }) => cn(
+              "flex items-center gap-2 px-3 py-1 text-[12px] transition-colors",
+              subActive
+                ? "text-foreground font-medium"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <FileText className="h-3 w-3 shrink-0" />
+            <span>{t("nav.files")}</span>
           </NavLink>
         </div>
       )}

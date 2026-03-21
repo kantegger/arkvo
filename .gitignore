@@ -44,3 +44,8 @@ tests/e2e/playwright-report/
 
 # Desktop build artifacts
 desktop/release/
+desktop/*.log
+desktop/report.*.json
+
+# Astro
+.astro/

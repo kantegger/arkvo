@@ -1,6 +1,6 @@
 {
   "name": "arkvo",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "description": "Arkvo CLI — orchestrate AI agent teams to run a business",
   "type": "module",
   "bin": {
@@ -16,10 +16,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kantegger/arkvo.git",
+    "url": "https://github.com/paperclipai/paperclip.git",
     "directory": "cli"
   },
-  "homepage": "https://github.com/kantegger/arkvo",
+  "homepage": "https://github.com/paperclipai/paperclip",
   "files": [
     "dist"
   ],

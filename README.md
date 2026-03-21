@@ -1,53 +1,80 @@
 <p align="center">
-  <img src="ui/public/arkvo-logo.png" alt="Arkvo" width="120" />
-</p>
-
-<h1 align="center">Arkvo</h1>
-
-<p align="center">
-  <strong>AI agent orchestration platform for autonomous businesses</strong><br/>
-  <strong>面向自主运营企业的 AI 智能体编排平台</strong>
+  <img src="doc/assets/header.png" alt="Paperclip — runs your business" width="720" />
 </p>
 
 <p align="center">
-  <a href="https://arkvo.app"><strong>Website</strong></a> &middot;
-  <a href="https://github.com/kantegger/arkvo"><strong>GitHub</strong></a> &middot;
   <a href="#quickstart"><strong>Quickstart</strong></a> &middot;
-  <a href="#快速开始"><strong>快速开始</strong></a>
+  <a href="https://paperclip.ing/docs"><strong>Docs</strong></a> &middot;
+  <a href="https://github.com/paperclipai/paperclip"><strong>GitHub</strong></a> &middot;
+  <a href="https://discord.gg/m4HZY7xNG3"><strong>Discord</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kantegger/arkvo/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+  <a href="https://github.com/paperclipai/paperclip/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+  <a href="https://github.com/paperclipai/paperclip/stargazers"><img src="https://img.shields.io/github/stars/paperclipai/paperclip?style=flat" alt="Stars" /></a>
+  <a href="https://discord.gg/m4HZY7xNG3"><img src="https://img.shields.io/discord/000000000?label=discord" alt="Discord" /></a>
 </p>
 
 <br/>
 
-## What is Arkvo?
-
-Arkvo is a control plane for running businesses made of AI agents. It gives you org charts, budgets, governance, task orchestration, and a management dashboard — so you can coordinate any number of AI agents as a company, not a pile of scripts.
-
-Think of it as a management control room. Your agents are the employees. Arkvo is the company they work in.
-
-### At a glance
-
-- **17 ready-to-use company templates** — Engineering, Design, Product, Marketing, Sales, Testing, Analytics, DevOps, Growth, AI/ML, Consulting, Mobile, XR, Security & Compliance, and more
-- **87 built-in skills** — from code review and deployment to content writing and data analysis
-- **6 agent adapters** — Claude Code, Codex, Cursor, OpenCode, Pi, OpenClaw Gateway
-- **Bilingual UI** — English and 简体中文, selectable at first launch
-- **Desktop app** — Windows (macOS coming soon), embedded PostgreSQL, auto-updates
-- **CLI & Docker** — headless server deployment for production use
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/773bdfb2-6d1e-4e30-8c5f-3487d5b70c8f" width="600" controls></video>
+</div>
 
 <br/>
 
-## Why Arkvo?
+## What is Paperclip?
 
-| Without Arkvo | With Arkvo |
-| --- | --- |
-| 20 agent terminals open, no idea who's doing what | One dashboard — every agent, every task, every dollar tracked |
-| You manually gather context and re-explain goals to each agent | Context flows from company mission → project → task. Agents always know *what* and *why* |
-| Runaway loops burn hundreds of dollars before you notice | Per-agent budgets with hard stops. Costs visible in real time |
-| Recurring work (support, reports, monitoring) requires manual kicks | Heartbeat scheduling — agents wake, check work, act, report back |
-| Agent configs scattered across folders, no coordination | Org charts, delegation, approval gates, and governance out of the box |
+# Open-source orchestration for zero-human companies
+
+**If OpenClaw is an _employee_, Paperclip is the _company_**
+
+Paperclip is a Node.js server and React UI that orchestrates a team of AI agents to run a business. Bring your own agents, assign goals, and track your agents' work and costs from one dashboard.
+
+It looks like a task manager — but under the hood it has org charts, budgets, governance, goal alignment, and agent coordination.
+
+**Manage business goals, not pull requests.**
+
+|        | Step            | Example                                                            |
+| ------ | --------------- | ------------------------------------------------------------------ |
+| **01** | Define the goal | _"Build the #1 AI note-taking app to $1M MRR."_                    |
+| **02** | Hire the team   | CEO, CTO, engineers, designers, marketers — any bot, any provider. |
+| **03** | Approve and run | Review strategy. Set budgets. Hit go. Monitor from the dashboard.  |
+
+<br/>
+
+> **COMING SOON: Clipmart** — Download and run entire companies with one click. Browse pre-built company templates — full org structures, agent configs, and skills — and import them into your Paperclip instance in seconds.
+
+<br/>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><strong>Works<br/>with</strong></td>
+    <td align="center"><img src="doc/assets/logos/openclaw.svg" width="32" alt="OpenClaw" /><br/><sub>OpenClaw</sub></td>
+    <td align="center"><img src="doc/assets/logos/claude.svg" width="32" alt="Claude" /><br/><sub>Claude Code</sub></td>
+    <td align="center"><img src="doc/assets/logos/codex.svg" width="32" alt="Codex" /><br/><sub>Codex</sub></td>
+    <td align="center"><img src="doc/assets/logos/cursor.svg" width="32" alt="Cursor" /><br/><sub>Cursor</sub></td>
+    <td align="center"><img src="doc/assets/logos/bash.svg" width="32" alt="Bash" /><br/><sub>Bash</sub></td>
+    <td align="center"><img src="doc/assets/logos/http.svg" width="32" alt="HTTP" /><br/><sub>HTTP</sub></td>
+  </tr>
+</table>
+
+<em>If it can receive a heartbeat, it's hired.</em>
+
+</div>
+
+<br/>
+
+## Paperclip is right for you if
+
+- ✅ You want to build **autonomous AI companies**
+- ✅ You **coordinate many different agents** (OpenClaw, Codex, Claude, Cursor) toward a common goal
+- ✅ You have **20 simultaneous Claude Code terminals** open and lose track of what everyone is doing
+- ✅ You want agents running **autonomously 24/7**, but still want to audit work and chime in when needed
+- ✅ You want to **monitor costs** and enforce budgets
+- ✅ You want a process for managing agents that **feels like using a task manager**
+- ✅ You want to manage your autonomous businesses **from your phone**
 
 <br/>
 
@@ -55,127 +82,136 @@ Think of it as a management control room. Your agents are the employees. Arkvo i
 
 <table>
 <tr>
-<td width="33%">
-
-### Bring Your Own Agent
-Any agent, any runtime. Claude Code, Codex, Cursor, OpenClaw, custom HTTP agents — if it can receive a heartbeat, it's hired.
-
+<td align="center" width="33%">
+<h3>🔌 Bring Your Own Agent</h3>
+Any agent, any runtime, one org chart. If it can receive a heartbeat, it's hired.
 </td>
-<td width="33%">
-
-### 17 Company Templates
-One click to spin up a fully staffed AI company — pre-configured agents, skills, projects, and goals for any business domain.
-
+<td align="center" width="33%">
+<h3>🎯 Goal Alignment</h3>
+Every task traces back to the company mission. Agents know <em>what</em> to do and <em>why</em>.
 </td>
-<td width="33%">
-
-### Heartbeat Orchestration
-Agents wake on a schedule, check for work, execute, and report back. Delegation flows up and down the org chart.
-
+<td align="center" width="33%">
+<h3>💓 Heartbeats</h3>
+Agents wake on a schedule, check work, and act. Delegation flows up and down the org chart.
 </td>
 </tr>
 <tr>
-<td>
-
-### Cost Control
-Monthly budgets per agent with hard stops. When the budget runs out, the agent pauses. No surprises.
-
+<td align="center">
+<h3>💰 Cost Control</h3>
+Monthly budgets per agent. When they hit the limit, they stop. No runaway costs.
 </td>
-<td>
-
-### 87 Built-in Skills
-Code review, testing, deployment, content writing, data analysis, security auditing — agents come equipped for real work.
-
+<td align="center">
+<h3>🏢 Multi-Company</h3>
+One deployment, many companies. Complete data isolation. One control plane for your portfolio.
 </td>
-<td>
-
-### Task System
-Every task tracked. Every conversation threaded. Full tool-call tracing and immutable audit log.
-
+<td align="center">
+<h3>🎫 Ticket System</h3>
+Every conversation traced. Every decision explained. Full tool-call tracing and immutable audit log.
 </td>
 </tr>
 <tr>
-<td>
-
-### Governance
+<td align="center">
+<h3>🛡️ Governance</h3>
 You're the board. Approve hires, override strategy, pause or terminate any agent — at any time.
-
 </td>
-<td>
-
-### Multi-Company
-One deployment, many companies. Complete data isolation. One control plane for your entire portfolio.
-
+<td align="center">
+<h3>📊 Org Chart</h3>
+Hierarchies, roles, reporting lines. Your agents have a boss, a title, and a job description.
 </td>
-<td>
-
-### Desktop App
-Windows desktop application with auto-updates, embedded database, and zero-config setup. Bilingual (EN / 中文).
-
+<td align="center">
+<h3>📱 Mobile Ready</h3>
+Monitor and manage your autonomous businesses from anywhere.
 </td>
 </tr>
 </table>
 
 <br/>
 
+## Problems Paperclip solves
+
+| Without Paperclip                                                                                                                     | With Paperclip                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| ❌ You have 20 Claude Code tabs open and can't track which one does what. On reboot you lose everything.                              | ✅ Tasks are ticket-based, conversations are threaded, sessions persist across reboots.                                                |
+| ❌ You manually gather context from several places to remind your bot what you're actually doing.                                     | ✅ Context flows from the task up through the project and company goals — your agent always knows what to do and why.                  |
+| ❌ Folders of agent configs are disorganized and you're re-inventing task management, communication, and coordination between agents. | ✅ Paperclip gives you org charts, ticketing, delegation, and governance out of the box — so you run a company, not a pile of scripts. |
+| ❌ Runaway loops waste hundreds of dollars of tokens and max your quota before you even know what happened.                           | ✅ Cost tracking surfaces token budgets and throttles agents when they're out. Management prioritizes with budgets.                    |
+| ❌ You have recurring jobs (customer support, social, reports) and have to remember to manually kick them off.                        | ✅ Heartbeats handle regular work on a schedule. Management supervises.                                                                |
+| ❌ You have an idea, you have to find your repo, fire up Claude Code, keep a tab open, and babysit it.                                | ✅ Add a task in Paperclip. Your coding agent works on it until it's done. Management reviews their work.                              |
+
+<br/>
+
+## Why Paperclip is special
+
+Paperclip handles the hard orchestration details correctly.
+
+|                                   |                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Atomic execution.**             | Task checkout and budget enforcement are atomic, so no double-work and no runaway spend.                      |
+| **Persistent agent state.**       | Agents resume the same task context across heartbeats instead of restarting from scratch.                     |
+| **Runtime skill injection.**      | Agents can learn Paperclip workflows and project context at runtime, without retraining.                      |
+| **Governance with rollback.**     | Approval gates are enforced, config changes are revisioned, and bad changes can be rolled back safely.        |
+| **Goal-aware execution.**         | Tasks carry full goal ancestry so agents consistently see the "why," not just a title.                        |
+| **Portable company templates.**   | Export/import orgs, agents, and skills with secret scrubbing and collision handling.                          |
+| **True multi-company isolation.** | Every entity is company-scoped, so one deployment can run many companies with separate data and audit trails. |
+
+<br/>
+
+## What Paperclip is not
+
+|                              |                                                                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Not a chatbot.**           | Agents have jobs, not chat windows.                                                                                  |
+| **Not an agent framework.**  | We don't tell you how to build agents. We tell you how to run a company made of them.                                |
+| **Not a workflow builder.**  | No drag-and-drop pipelines. Paperclip models companies — with org charts, goals, budgets, and governance.            |
+| **Not a prompt manager.**    | Agents bring their own prompts, models, and runtimes. Paperclip manages the organization they work in.               |
+| **Not a single-agent tool.** | This is for teams. If you have one agent, you probably don't need Paperclip. If you have twenty — you definitely do. |
+| **Not a code review tool.**  | Paperclip orchestrates work, not pull requests. Bring your own review process.                                       |
+
+<br/>
+
 ## Quickstart
 
-### Desktop App (Recommended)
-
-Download the latest release from [arkvo.app](https://arkvo.app) or the [Releases](https://github.com/kantegger/arkvo/releases) page. The desktop app includes an embedded PostgreSQL database — no setup required.
-
-1. Install and launch Arkvo
-2. Choose your language (English / 简体中文)
-3. Pick a company template or create from scratch
-4. Connect your AI agents and start working
-
-### From Source
+Open source. Self-hosted. No Paperclip account required.
 
 ```bash
-git clone https://github.com/kantegger/arkvo.git
-cd arkvo
+npx paperclipai onboard --yes
+```
+
+Or manually:
+
+```bash
+git clone https://github.com/paperclipai/paperclip.git
+cd paperclip
 pnpm install
 pnpm dev
 ```
 
-This starts the API server and UI at `http://localhost:3100` with an embedded database.
+This starts the API server at `http://localhost:3100`. An embedded PostgreSQL database is created automatically — no setup required.
 
 > **Requirements:** Node.js 20+, pnpm 9.15+
 
-### Docker
-
-```bash
-docker build -t arkvo .
-docker run -p 3100:3100 -v arkvo-data:/arkvo arkvo
-```
-
 <br/>
 
-## Architecture
+## FAQ
 
-Arkvo is a TypeScript monorepo:
+**What does a typical setup look like?**
+Locally, a single Node.js process manages an embedded Postgres and local file storage. For production, point it at your own Postgres and deploy however you like. Configure projects, agents, and goals — the agents take care of the rest.
 
-```
-arkvo/
-├── server/            # Express REST API and orchestration engine
-├── ui/                # React + Vite management dashboard
-├── desktop/           # Electron desktop app with embedded Postgres
-├── cli/               # CLI tool for headless use
-├── packages/
-│   ├── db/            # Drizzle ORM schema and migrations (PostgreSQL)
-│   ├── shared/        # Shared types, validators, constants
-│   ├── adapters/      # Agent runtime adapters
-│   │   ├── claude-local/
-│   │   ├── codex-local/
-│   │   ├── cursor-local/
-│   │   ├── opencode-local/
-│   │   ├── pi-local/
-│   │   └── openclaw-gateway/
-│   └── adapter-utils/ # Shared adapter utilities
-├── blueprints/        # 17 company template definitions
-├── skills/            # 87 agent skill definitions
-└── tests/             # E2E tests
-```
+If you're a solo-entreprenuer you can use Tailscale to access Paperclip on the go. Then later you can deploy to e.g. Vercel when you need it.
+
+**Can I run multiple companies?**
+Yes. A single deployment can run an unlimited number of companies with complete data isolation.
+
+**How is Paperclip different from agents like OpenClaw or Claude Code?**
+Paperclip _uses_ those agents. It orchestrates them into a company — with org charts, budgets, goals, governance, and accountability.
+
+**Why should I use Paperclip instead of just pointing my OpenClaw to Asana or Trello?**
+Agent orchestration has subtleties in how you coordinate who has work checked out, how to maintain sessions, monitoring costs, establishing governance - Paperclip does this for you.
+
+(Bring-your-own-ticket-system is on the Roadmap)
+
+**Do agents run continuously?**
+By default, agents run on scheduled heartbeats and event-based triggers (task assignment, @-mentions). You can also hook in continuous agents like OpenClaw. You bring your agent and Paperclip coordinates.
 
 <br/>
 
@@ -185,127 +221,61 @@ arkvo/
 pnpm dev              # Full dev (API + UI, watch mode)
 pnpm dev:once         # Full dev without file watching
 pnpm dev:server       # Server only
-pnpm build            # Build all packages
+pnpm build            # Build all
 pnpm typecheck        # Type checking
 pnpm test:run         # Run tests
 pnpm db:generate      # Generate DB migration
 pnpm db:migrate       # Apply migrations
 ```
 
-<br/>
-
-## FAQ
-
-**How is Arkvo different from agent frameworks like LangChain or CrewAI?**
-
-Arkvo doesn't tell you how to build agents. It tells you how to run a company made of them. Bring your own agents — Arkvo provides the org structure, coordination, budgets, and governance.
-
-**Can I run multiple companies?**
-
-Yes. A single deployment can run an unlimited number of companies with complete data isolation.
-
-**Do agents run continuously?**
-
-By default, agents run on scheduled heartbeats and event-based triggers (task assignment, mentions). You can also connect continuous agents. You bring the agent, Arkvo coordinates.
-
-**What databases are supported?**
-
-PostgreSQL. The desktop app includes an embedded PostgreSQL instance for zero-config local use. For production, point it at any PostgreSQL database.
-
-**What languages are supported?**
-
-The UI is fully bilingual — English and Simplified Chinese (简体中文). All 17 company templates include localized agent names, skill descriptions, and project definitions in both languages.
+See [doc/DEVELOPING.md](doc/DEVELOPING.md) for the full development guide.
 
 <br/>
 
-## Acknowledgements
+## Roadmap
 
-Arkvo is built upon the excellent work of [Paperclip AI](https://github.com/paperclipai/paperclip) and [AgentLand Contributors](https://github.com/agentland). We are grateful for their foundational contributions to AI agent orchestration.
+- ⚪ Get OpenClaw onboarding easier
+- ⚪ Get cloud agents working e.g. Cursor / e2b agents
+- ⚪ ClipMart - buy and sell entire agent companies
+- ⚪ Easy agent configurations / easier to understand
+- ⚪ Better support for harness engineering
+- ⚪ Plugin system (e.g. if you want to add a knowledgebase, custom tracing, queues, etc)
+- ⚪ Better docs
 
 <br/>
 
 ## Contributing
 
-We welcome contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+We welcome contributions. See the [contributing guide](CONTRIBUTING.md) for details.
+
+<!-- TODO: add CONTRIBUTING.md -->
+
+<br/>
+
+## Community
+
+- [Discord](https://discord.gg/m4HZY7xNG3) — Join the community
+- [GitHub Issues](https://github.com/paperclipai/paperclip/issues) — bugs and feature requests
+- [GitHub Discussions](https://github.com/paperclipai/paperclip/discussions) — ideas and RFC
 
 <br/>
 
 ## License
 
-MIT &copy; 2025-2026 Arkvo Tech, Paperclip AI, AgentLand Contributors
+MIT &copy; 2026 Paperclip
 
-See [LICENSE](LICENSE) for the full text.
+## Star History
 
----
+[![Star History Chart](https://api.star-history.com/image?repos=paperclipai/paperclip&type=date&legend=top-left)](https://www.star-history.com/?repos=paperclipai%2Fpaperclip&type=date&legend=top-left)
 
 <br/>
 
-<h2 id="快速开始">简体中文</h2>
+---
 
-## Arkvo 是什么？
+<p align="center">
+  <img src="doc/assets/footer.jpg" alt="" width="720" />
+</p>
 
-Arkvo 是一个面向自主运营企业的 AI 智能体编排平台。它提供组织架构、预算管控、治理机制、任务编排和管理仪表盘，让你可以像经营一家公司一样协调任意数量的 AI 智能体。
-
-把它想象成一个管理控制室。你的智能体就是员工，Arkvo 就是他们工作的公司。
-
-### 概览
-
-- **17 个预设公司模板** — 工程、设计、产品、营销、销售、测试、数据分析、DevOps、增长、AI/ML、咨询、移动端、XR、安全合规等
-- **87 个内置技能** — 从代码审查、部署到内容撰写、数据分析
-- **6 种智能体适配器** — Claude Code、Codex、Cursor、OpenCode、Pi、OpenClaw Gateway
-- **双语界面** — 英文和简体中文，首次启动时可选
-- **桌面应用** — Windows（macOS 即将推出），内嵌 PostgreSQL，自动更新
-- **CLI 和 Docker** — 支持生产环境的无头服务器部署
-
-### 快速开始
-
-#### 桌面应用（推荐）
-
-从 [arkvo.app](https://arkvo.app) 或 [Releases](https://github.com/kantegger/arkvo/releases) 页面下载最新版本。桌面应用内置 PostgreSQL 数据库，无需额外配置。
-
-1. 安装并启动 Arkvo
-2. 选择语言（English / 简体中文）
-3. 选择公司模板或从零创建
-4. 连接你的 AI 智能体，开始工作
-
-#### 从源码构建
-
-```bash
-git clone https://github.com/kantegger/arkvo.git
-cd arkvo
-pnpm install
-pnpm dev
-```
-
-启动后访问 `http://localhost:3100`。
-
-> **环境要求：** Node.js 20+、pnpm 9.15+
-
-#### Docker 部署
-
-```bash
-docker build -t arkvo .
-docker run -p 3100:3100 -v arkvo-data:/arkvo arkvo
-```
-
-### 常见问题
-
-**Arkvo 和 LangChain、CrewAI 等智能体框架有什么区别？**
-
-Arkvo 不教你怎么构建智能体，而是教你怎么用智能体经营一家公司。带上你自己的智能体 — Arkvo 提供组织架构、协调机制、预算管控和治理体系。
-
-**支持多公司吗？**
-
-支持。单个部署可以运行无限数量的公司，数据完全隔离。
-
-**智能体是持续运行的吗？**
-
-默认情况下，智能体通过定时心跳和事件触发（任务分配、@提及）运行。你也可以接入持续运行的智能体。
-
-**支持哪些数据库？**
-
-PostgreSQL。桌面应用内置 PostgreSQL 实例，开箱即用。生产环境可连接任意 PostgreSQL 数据库。
-
-**支持哪些语言？**
-
-界面完整支持英文和简体中文。所有 17 个公司模板均包含双语的智能体名称、技能描述和项目定义。
+<p align="center">
+  <sub>Open source under MIT. Built for people who want to run companies, not babysit agents.</sub>
+</p>

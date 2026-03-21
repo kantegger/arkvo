@@ -74,6 +74,15 @@ export function loadConfig(): Config {
       ? fileConfig?.database.connectionString
       : undefined;
   const fileDatabaseBackup = fileConfig?.database.backup;
+  const hostFromEnv = process.env.ARKVO_HOST ?? process.env.HOST;
+  const portFromEnv = process.env.ARKVO_PORT ?? process.env.PORT;
+  const embeddedPostgresDataDirFromEnv = process.env.ARKVO_EMBEDDED_POSTGRES_DATA_DIR;
+  const embeddedPostgresPortFromEnv = process.env.ARKVO_EMBEDDED_POSTGRES_PORT;
+  const databaseBackupEnabledFromEnv =
+    process.env.ARKVO_DATABASE_BACKUP_ENABLED ?? process.env.ARKVO_DB_BACKUP_ENABLED;
+  const databaseBackupDirFromEnv =
+    process.env.ARKVO_DATABASE_BACKUP_DIR ?? process.env.ARKVO_DB_BACKUP_DIR;
+  const serveUiFromEnv = process.env.ARKVO_SERVE_UI ?? process.env.SERVE_UI;
   const fileSecrets = fileConfig?.secrets;
   const fileStorage = fileConfig?.storage;
   const strictModeFromEnv = process.env.ARKVO_SECRETS_STRICT_MODE;
@@ -181,8 +190,8 @@ export function loadConfig(): Config {
       ? companyDeletionEnvRaw === "true"
       : deploymentMode === "local_trusted";
   const databaseBackupEnabled =
-    process.env.ARKVO_DB_BACKUP_ENABLED !== undefined
-      ? process.env.ARKVO_DB_BACKUP_ENABLED === "true"
+    databaseBackupEnabledFromEnv !== undefined
+      ? databaseBackupEnabledFromEnv === "true"
       : (fileDatabaseBackup?.enabled ?? true);
   const databaseBackupIntervalMinutes = Math.max(
     1,
@@ -197,7 +206,7 @@ export function loadConfig(): Config {
       30,
   );
   const databaseBackupDir = resolveHomeAwarePath(
-    process.env.ARKVO_DB_BACKUP_DIR ??
+    databaseBackupDirFromEnv ??
       fileDatabaseBackup?.dir ??
       resolveDefaultBackupDir(),
   );
@@ -205,8 +214,8 @@ export function loadConfig(): Config {
   return {
     deploymentMode,
     deploymentExposure,
-    host: process.env.HOST ?? fileConfig?.server.host ?? "127.0.0.1",
-    port: Number(process.env.PORT) || fileConfig?.server.port || 3100,
+    host: hostFromEnv ?? fileConfig?.server.host ?? "127.0.0.1",
+    port: Number(portFromEnv) || fileConfig?.server.port || 3100,
     allowedHostnames,
     authBaseUrlMode,
     authPublicBaseUrl,
@@ -214,17 +223,16 @@ export function loadConfig(): Config {
     databaseMode: fileDatabaseMode,
     databaseUrl: process.env.DATABASE_URL ?? fileDbUrl,
     embeddedPostgresDataDir: resolveHomeAwarePath(
-      fileConfig?.database.embeddedPostgresDataDir ?? resolveDefaultEmbeddedPostgresDir(),
+      embeddedPostgresDataDirFromEnv ??
+        fileConfig?.database.embeddedPostgresDataDir ??
+        resolveDefaultEmbeddedPostgresDir(),
     ),
-    embeddedPostgresPort: fileConfig?.database.embeddedPostgresPort ?? 54329,
+    embeddedPostgresPort: Number(embeddedPostgresPortFromEnv) || fileConfig?.database.embeddedPostgresPort || 54329,
     databaseBackupEnabled,
     databaseBackupIntervalMinutes,
     databaseBackupRetentionDays,
     databaseBackupDir,
-    serveUi:
-      process.env.SERVE_UI !== undefined
-        ? process.env.SERVE_UI === "true"
-        : fileConfig?.server.serveUi ?? true,
+    serveUi: serveUiFromEnv !== undefined ? serveUiFromEnv === "true" : fileConfig?.server.serveUi ?? true,
     uiDevMiddleware: process.env.ARKVO_UI_DEV_MIDDLEWARE === "true",
     secretsProvider,
     secretsStrictMode,

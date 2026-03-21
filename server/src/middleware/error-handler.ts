@@ -44,11 +44,13 @@ export function errorHandler(
         { message: err.message, stack: err.stack, name: err.name, details: err.details },
         err,
       );
+      res.status(err.status).json({ error: "Internal server error" });
+    } else {
+      res.status(err.status).json({
+        error: err.message,
+        ...(err.details ? { details: err.details } : {}),
+      });
     }
-    res.status(err.status).json({
-      error: err.message,
-      ...(err.details ? { details: err.details } : {}),
-    });
     return;
   }
 
@@ -68,6 +70,6 @@ export function errorHandler(
   );
 
   res.status(500).json({
-    error: `Internal server error: ${rootError.message}`,
+    error: "Internal server error",
   });
 }

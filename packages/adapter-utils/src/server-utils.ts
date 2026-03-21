@@ -1,6 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { accessSync, constants as fsConstants, promises as fs } from "node:fs";
 import path from "node:path";
+import { StringDecoder } from "node:string_decoder";
 
 export interface RunProcessResult {
   exitCode: number | null;
@@ -333,7 +334,12 @@ export async function runChildProcess(
   const onLogError = opts.onLogError ?? ((err, id, msg) => console.warn({ err, runId: id }, msg));
 
   return new Promise<RunProcessResult>((resolve, reject) => {
-    const mergedEnv = ensurePathInEnv({ ...process.env, ...opts.env });
+    const mergedEnv = ensurePathInEnv({
+      ...process.env,
+      ...opts.env,
+      // Force UTF-8 output on Windows (prevents GBK/CP936 mojibake)
+      ...(process.platform === "win32" ? { PYTHONIOENCODING: "utf-8", PYTHONUTF8: "1", CHCP: "65001" } : {}),
+    });
     void resolveSpawnTarget(command, args, opts.cwd, mergedEnv)
       .then((target) => {
         const child = spawn(target.command, target.args, {
@@ -368,8 +374,11 @@ export async function runChildProcess(
               }, opts.timeoutSec * 1000)
             : null;
 
+        const stdoutDecoder = new StringDecoder("utf-8");
+        const stderrDecoder = new StringDecoder("utf-8");
+
         child.stdout?.on("data", (chunk: unknown) => {
-          const text = String(chunk);
+          const text = chunk instanceof Buffer ? stdoutDecoder.write(chunk) : String(chunk);
           stdout = appendWithCap(stdout, text);
           logChain = logChain
             .then(() => opts.onLog("stdout", text))
@@ -377,7 +386,7 @@ export async function runChildProcess(
         });
 
         child.stderr?.on("data", (chunk: unknown) => {
-          const text = String(chunk);
+          const text = chunk instanceof Buffer ? stderrDecoder.write(chunk) : String(chunk);
           stderr = appendWithCap(stderr, text);
           logChain = logChain
             .then(() => opts.onLog("stderr", text))
@@ -399,6 +408,11 @@ export async function runChildProcess(
         child.on("close", (code: number | null, signal: NodeJS.Signals | null) => {
           if (timeout) clearTimeout(timeout);
           runningProcesses.delete(runId);
+          // Flush any remaining multi-byte character fragments
+          const stdoutTrail = stdoutDecoder.end();
+          const stderrTrail = stderrDecoder.end();
+          if (stdoutTrail) stdout = appendWithCap(stdout, stdoutTrail);
+          if (stderrTrail) stderr = appendWithCap(stderr, stderrTrail);
           void logChain.finally(() => {
             resolve({
               exitCode: code,

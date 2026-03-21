@@ -29,14 +29,14 @@ describe("resolveCompanyForDeletion", () => {
     }),
     makeCompany({
       id: "22222222-2222-2222-2222-222222222222",
-      name: "Arkvo",
-      taskPrefix: "ARK",
+      name: "Paperclip",
+      taskPrefix: "PAP",
     }),
   ];
 
   it("resolves by ID in auto mode", () => {
     const result = resolveCompanyForDeletion(companies, "22222222-2222-2222-2222-222222222222", "auto");
-    expect(result.taskPrefix).toBe("ARK");
+    expect(result.taskPrefix).toBe("PAP");
   });
 
   it("resolves by prefix in auto mode", () => {
@@ -49,7 +49,7 @@ describe("resolveCompanyForDeletion", () => {
   });
 
   it("respects explicit id mode", () => {
-    expect(() => resolveCompanyForDeletion(companies, "ARK", "id")).toThrow(/No company found by ID/);
+    expect(() => resolveCompanyForDeletion(companies, "PAP", "id")).toThrow(/No company found by ID/);
   });
 
   it("respects explicit prefix mode", () => {
@@ -61,11 +61,11 @@ describe("resolveCompanyForDeletion", () => {
 describe("assertDeleteConfirmation", () => {
   const company = makeCompany({
     id: "22222222-2222-2222-2222-222222222222",
-    taskPrefix: "ARK",
+    taskPrefix: "PAP",
   });
 
   it("requires --yes", () => {
-    expect(() => assertDeleteConfirmation(company, { confirm: "ARK" })).toThrow(/requires --yes/);
+    expect(() => assertDeleteConfirmation(company, { confirm: "PAP" })).toThrow(/requires --yes/);
   });
 
   it("accepts matching prefix confirmation", () => {

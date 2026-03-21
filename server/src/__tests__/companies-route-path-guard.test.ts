@@ -22,6 +22,7 @@ vi.mock("../services/index.js", () => ({
     canUser: vi.fn(),
     ensureMembership: vi.fn(),
   }),
+  licenseService: () => ({}),
   logActivity: vi.fn(),
 }));
 

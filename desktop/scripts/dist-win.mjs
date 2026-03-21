@@ -26,7 +26,7 @@ execFileSync("node", ["esbuild.config.mjs"], { cwd: ROOT, stdio: "inherit" });
 
 // ── Step 2: electron-builder --dir (pack only, no installer) ──
 console.log("\n[2/4] Packaging app directory...");
-execFileSync("npx", ["electron-builder", "--win", "--dir"], {
+execFileSync(resolve(ROOT, "node_modules/.bin/electron-builder.cmd"), ["--win", "--dir"], {
   cwd: ROOT,
   stdio: "inherit",
   shell: true,
@@ -77,7 +77,7 @@ if (!rcedit) {
 
 // ── Step 4: Generate NSIS installer from the (now patched) directory ──
 console.log("\n[4/4] Building NSIS installer...");
-execFileSync("npx", ["electron-builder", "--win", "--prepackaged", "release/win-unpacked"], {
+execFileSync(resolve(ROOT, "node_modules/.bin/electron-builder.cmd"), ["--win", "--prepackaged", "release/win-unpacked"], {
   cwd: ROOT,
   stdio: "inherit",
   shell: true,

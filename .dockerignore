@@ -1,6 +1,6 @@
 .git
 .github
-.arkvo
+.paperclip
 .pnpm-store
 node_modules
 **/node_modules

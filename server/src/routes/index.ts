@@ -13,3 +13,8 @@ export { sidebarBadgeRoutes } from "./sidebar-badges.js";
 export { llmRoutes } from "./llms.js";
 export { accessRoutes } from "./access.js";
 export { licenseRoutes } from "./license.js";
+export { assetRoutes } from "./assets.js";
+export { skillRoutes } from "./skills.js";
+export { webhookRoutes } from "./webhooks.js";
+export { companyTemplateRoutes } from "./company-templates.js";
+export { workflowTemplateRoutes } from "./workflow-templates.js";

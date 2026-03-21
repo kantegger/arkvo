@@ -1,82 +1,41 @@
-# Contributing to Arkvo
+# Contributing Guide
 
-Thanks for your interest in contributing! We appreciate both small fixes and thoughtful larger changes.
+Thanks for wanting to contribute!
 
-## Getting Started
+We really appreciate both small fixes and thoughtful larger changes.
 
-```bash
-git clone https://github.com/kantegger/arkvo.git
-cd arkvo
-pnpm install
-pnpm dev
-```
+## Two Paths to Get Your Pull Request Accepted
 
-This starts the API server and UI at `http://localhost:3100` with an embedded PostgreSQL database.
-
-**Requirements:** Node.js 20+, pnpm 9.15+
-
-## Before You Submit
-
-Run the full check locally:
-
-```bash
-pnpm typecheck
-pnpm test:run
-pnpm build
-```
-
-## Small, Focused Changes (Fastest to merge)
-
-- Pick **one** clear thing to fix or improve
+### Path 1: Small, Focused Changes (Fastest way to get merged)
+- Pick **one** clear thing to fix/improve
 - Touch the **smallest possible number of files**
-- All automated checks pass
-- No new lint or test failures
+- Make sure the change is very targeted and easy to review
+- All automated checks pass (including Greptile comments)
+- No new lint/test failures
 
 These almost always get merged quickly when they're clean.
 
-## Bigger Changes
+### Path 2: Bigger or Impactful Changes
+- **First** talk about it in Discord → #dev channel  
+  → Describe what you're trying to solve  
+  → Share rough ideas / approach
+- Once there's rough agreement, build it
+- In your PR include:
+  - Before / After screenshots (or short video if UI/behavior change)
+  - Clear description of what & why
+  - Proof it works (manual testing notes)
+  - All tests passing
+  - All Greptile + other PR comments addressed
 
-For larger or design-impacting changes:
+PRs that follow this path are **much** more likely to be accepted, even when they're large.
 
-1. **Open an issue first** — describe what you're trying to solve and your rough approach
-2. Once there's agreement, build it
-3. In your PR, include:
-   - Before / after screenshots (or short video for UI changes)
-   - Clear description of what and why
-   - Manual testing notes
-   - All tests passing
-
-## General Rules
-
+## General Rules (both paths)
 - Write clear commit messages
-- One PR = one logical change
-- Run tests locally before submitting
-- Be kind in discussions
+- Keep PR title + description meaningful
+- One PR = one logical change (unless it's a small related group)
+- Run tests locally first
+- Be kind in discussions 😄
 
-## Project Structure
+Questions? Just ask in #dev — we're happy to help.
 
-| Directory | Description |
-| --- | --- |
-| `server/` | Express REST API and orchestration engine |
-| `ui/` | React + Vite management dashboard |
-| `desktop/` | Electron desktop app |
-| `cli/` | CLI tool |
-| `packages/db/` | Drizzle ORM schema and migrations |
-| `packages/shared/` | Shared types, validators, constants |
-| `packages/adapters/` | Agent runtime adapters |
-| `blueprints/` | Company template definitions |
-| `skills/` | Agent skill definitions |
-| `tests/` | E2E tests |
-
-## Database Changes
-
-When changing the data model:
-
-1. Edit `packages/db/src/schema/*.ts`
-2. Ensure new tables are exported from `packages/db/src/schema/index.ts`
-3. Generate migration: `pnpm db:generate`
-4. Validate: `pnpm typecheck`
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the MIT License.
+Happy hacking!

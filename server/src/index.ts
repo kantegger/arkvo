@@ -59,6 +59,25 @@ type EmbeddedPostgresCtor = new (opts: {
   onError?: (message: unknown) => void;
 }) => EmbeddedPostgresInstance;
 
+function normalizeStartupError(
+  phase: "initialise" | "start",
+  dataDir: string,
+  port: number,
+  err: unknown,
+  recentLogs: string[],
+): Error {
+  if (err instanceof Error) return err;
+  const parts = [
+    `Embedded PostgreSQL failed to ${phase}`,
+    `dataDir=${dataDir}`,
+    `port=${port}`,
+  ];
+  if (recentLogs.length > 0) {
+    parts.push(`recentLogs=${recentLogs.join(" | ")}`);
+  }
+  return new Error(parts.join("; "));
+}
+
 
 export interface StartedServer {
   server: ReturnType<typeof createServer>;
@@ -92,7 +111,6 @@ export async function startServer(): Promise<StartedServer> {
       logger.warn({ errors: pluginResult.errors }, "some adapter plugins failed to load");
     }
   }
-
   type MigrationSummary =
     | "skipped"
     | "already applied"
@@ -254,7 +272,7 @@ export async function startServer(): Promise<StartedServer> {
     | { mode: "embedded-postgres"; dataDir: string; port: number };
   if (config.databaseUrl) {
     migrationSummary = await ensureMigrations(config.databaseUrl, "PostgreSQL");
-  
+
     db = createDb(config.databaseUrl);
     logger.info("Using external PostgreSQL via DATABASE_URL/config");
     activeDatabaseConnectionString = config.databaseUrl;
@@ -352,18 +370,18 @@ export async function startServer(): Promise<StartedServer> {
         onLog: appendEmbeddedPostgresLog,
         onError: appendEmbeddedPostgresLog,
       });
-  
+
       if (!clusterAlreadyInitialized) {
         try {
           await embeddedPostgres.initialise();
         } catch (err) {
           logEmbeddedPostgresFailure("initialise", err);
-          throw err;
+          throw normalizeStartupError("initialise", dataDir, port, err, embeddedPostgresLogBuffer);
         }
       } else {
         logger.info(`Embedded PostgreSQL cluster already exists (${clusterVersionFile}); skipping init`);
       }
-  
+
       if (existsSync(postmasterPidFile)) {
         logger.warn("Removing stale embedded PostgreSQL lock file");
         rmSync(postmasterPidFile, { force: true });
@@ -372,7 +390,7 @@ export async function startServer(): Promise<StartedServer> {
         await embeddedPostgres.start();
       } catch (err) {
         logEmbeddedPostgresFailure("start", err);
-        throw err;
+        throw normalizeStartupError("start", dataDir, port, err, embeddedPostgresLogBuffer);
       }
       embeddedPostgresStartedByThisProcess = true;
     }
@@ -694,7 +712,10 @@ function isMainModule(metaUrl: string): boolean {
   }
 }
 
-if (isMainModule(import.meta.url)) {
+// Guard: skip auto-start when bundled into the desktop app (or any other host).
+// When esbuild bundles @arkvo/server into desktop's main.js, import.meta.url
+// points to the desktop entry, so isMainModule() incorrectly returns true.
+if (isMainModule(import.meta.url) && !process.env.ARKVO_EMBEDDED) {
   void startServer().catch((err) => {
     logger.error({ err }, "Arkvo server failed to start");
     process.exit(1);

@@ -1,17 +1,27 @@
 import { app } from "electron";
 import { join } from "node:path";
+import { homedir } from "node:os";
 import { mkdirSync } from "node:fs";
 
 const DEFAULT_PORT = 3100;
 
 /**
  * Returns the user data directory for Arkvo.
+ * Uses a clean path without '@' to avoid issues with PostgreSQL initdb
+ * and other tools that cannot handle special characters in paths.
  * - Windows: %APPDATA%/Arkvo
  * - macOS: ~/Library/Application Support/Arkvo
  * - Linux: ~/.config/Arkvo
  */
 export function getUserDataPath(): string {
-  const dir = app.getPath("userData");
+  let dir: string;
+  if (process.platform === "win32") {
+    dir = join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "Arkvo");
+  } else if (process.platform === "darwin") {
+    dir = join(homedir(), "Library", "Application Support", "Arkvo");
+  } else {
+    dir = join(homedir(), ".config", "Arkvo");
+  }
   mkdirSync(dir, { recursive: true });
   return dir;
 }

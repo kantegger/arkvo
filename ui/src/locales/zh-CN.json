@@ -294,6 +294,7 @@
     "designGuide": "设计指南",
     "allTasks": "所有任务",
     "overview": "概览",
+    "files": "文件",
     "sectionStrategy": "战略",
     "sectionWork": "工作",
     "sectionCompany": "公司"
@@ -897,10 +898,6 @@
     "alreadyArchived": "已归档",
     "archiveCompany": "归档公司",
     "failedToArchive": "归档失败。",
-    "openSourceLicense": "开源许可",
-    "openSourceDescription": "Arkvo 是基于 Paperclip AI 和 AgentLand Contributors 的工作构建的开源软件，以 MIT 许可证发布。",
-    "viewLicense": "查看许可证",
-    "hideLicense": "收起许可证",
     "license": "许可证",
     "licenseExpired": "已过期",
     "licenseAgents": "智能体",

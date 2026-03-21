@@ -82,7 +82,7 @@ describe("cursor execute", () => {
           env: {
             ARKVO_TEST_CAPTURE_PATH: capturePath,
           },
-          promptTemplate: "Follow the arkvo heartbeat.",
+          promptTemplate: "Follow the paperclip heartbeat.",
         },
         context: {},
         authToken: "run-jwt-token",
@@ -96,7 +96,7 @@ describe("cursor execute", () => {
       expect(result.errorMessage).toBeNull();
 
       const capture = JSON.parse(await fs.readFile(capturePath, "utf8")) as CapturePayload;
-      expect(capture.argv).not.toContain("Follow the arkvo heartbeat.");
+      expect(capture.argv).not.toContain("Follow the paperclip heartbeat.");
       expect(capture.argv).not.toContain("--mode");
       expect(capture.argv).not.toContain("ask");
       expect(capture.arkvoEnvKeys).toEqual(
@@ -157,7 +157,7 @@ describe("cursor execute", () => {
           env: {
             ARKVO_TEST_CAPTURE_PATH: capturePath,
           },
-          promptTemplate: "Follow the arkvo heartbeat.",
+          promptTemplate: "Follow the paperclip heartbeat.",
         },
         context: {},
         authToken: "run-jwt-token",

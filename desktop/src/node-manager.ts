@@ -47,7 +47,11 @@ export function getNodeBin(): string {
  */
 export function getNpmCliJs(): string {
   const dir = getNodeRuntimeDir();
-  return join(dir, "node_modules", "npm", "bin", "npm-cli.js");
+  // Windows: node_modules/npm/bin/npm-cli.js (flat layout)
+  // macOS/Linux: lib/node_modules/npm/bin/npm-cli.js
+  return process.platform === "win32"
+    ? join(dir, "node_modules", "npm", "bin", "npm-cli.js")
+    : join(dir, "lib", "node_modules", "npm", "bin", "npm-cli.js");
 }
 
 export function getNodeBinDir(): string {

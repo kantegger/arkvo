@@ -294,6 +294,7 @@
     "designGuide": "Design Guide",
     "allTasks": "All Tasks",
     "overview": "Overview",
+    "files": "Files",
     "sectionStrategy": "Strategy",
     "sectionWork": "Work",
     "sectionCompany": "Company"
@@ -897,10 +898,6 @@
     "alreadyArchived": "Already archived",
     "archiveCompany": "Archive company",
     "failedToArchive": "Failed to archive.",
-    "openSourceLicense": "Open Source License",
-    "openSourceDescription": "Arkvo is open-source software built upon the work of Paperclip AI and AgentLand Contributors, released under the MIT License.",
-    "viewLicense": "View License",
-    "hideLicense": "Hide License",
     "license": "License",
     "licenseExpired": "Expired",
     "licenseAgents": "Agents",

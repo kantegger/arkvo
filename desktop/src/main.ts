@@ -28,6 +28,10 @@ if (app.isPackaged) {
   `)}`);
 }
 
+// Override Electron's default userData path (which includes "@" from the scoped
+// package name) to a clean path that PostgreSQL initdb and other tools can handle.
+app.setPath("userData", getUserDataPath());
+
 let mainWindow: BrowserWindow | null = null;
 let serverInstance: Awaited<ReturnType<typeof import("@arkvo/server")["startServer"]>> | null = null;
 
@@ -287,12 +291,17 @@ async function bootServer(safeMode: boolean): Promise<void> {
   process.env.ARKVO_SKILLS_DIR = join(process.resourcesPath, "skills");
   process.env.ARKVO_DEPLOYMENT_MODE = "local_trusted";
   process.env.ARKVO_HOST = "127.0.0.1";
+  process.env.HOST = "127.0.0.1";
   process.env.ARKVO_PORT = String(port);
+  process.env.PORT = String(port);
   process.env.ARKVO_EMBEDDED_POSTGRES_DATA_DIR = join(dataDir, "postgres-data");
+  process.env.ARKVO_EMBEDDED_POSTGRES_PORT = "54329";
   process.env.ARKVO_MIGRATION_AUTO_APPLY = "true";
   process.env.ARKVO_MIGRATION_PROMPT = "never";
   process.env.ARKVO_DATABASE_BACKUP_ENABLED = "true";
+  process.env.ARKVO_DB_BACKUP_ENABLED = "true";
   process.env.ARKVO_DATABASE_BACKUP_DIR = join(dataDir, "backups");
+  process.env.ARKVO_DB_BACKUP_DIR = join(dataDir, "backups");
 
   // Safe mode: disable heartbeat scheduler to prevent agent-triggered crashes
   process.env.ARKVO_HEARTBEAT_SCHEDULER = safeMode ? "false" : "true";
@@ -300,6 +309,7 @@ async function bootServer(safeMode: boolean): Promise<void> {
   const uiDist = getUiDistPath();
   if (existsSync(uiDist)) {
     process.env.ARKVO_SERVE_UI = "true";
+    process.env.SERVE_UI = "true";
     process.env.ARKVO_UI_DIST_DIR = uiDist;
   }
 
@@ -467,12 +477,16 @@ app.whenReady().then(async () => {
     }
 
   } catch (err) {
-    console.error("Failed to start Arkvo:", err);
-    appendCrashLog("startup", err);
+    const message = err instanceof Error
+      ? err.message
+      : (err !== undefined && err !== null ? String(err) : "Unknown error (no details available)");
+    const stack = err instanceof Error ? `\n${err.stack}` : "";
+    console.error("Failed to start Arkvo:", err ?? "(undefined error)");
+    appendCrashLog("startup", err ?? "undefined error — no error object was thrown");
     recordCrash();
     dialog.showErrorBox(
       "Arkvo - Startup Error",
-      `Failed to start: ${err instanceof Error ? err.message : String(err)}\n\n` +
+      `Failed to start: ${message}${stack}\n\n` +
       `Please check the logs at:\n${getUserDataPath()}`
     );
     app.quit();

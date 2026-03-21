@@ -38,6 +38,9 @@ await build({
       // import.meta.dirname/url are available natively in Node.js 22 (Electron 35).
       `import { createRequire as __cr } from 'module';`,
       `var require = __cr(import.meta.url);`,
+      // Prevent @arkvo/server's top-level auto-start side effect from firing
+      // when bundled into the desktop entry point (double-start race condition).
+      `process.env.ARKVO_EMBEDDED = "1";`,
     ].join("\n"),
   },
 });
