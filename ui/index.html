@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-command dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#18181b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Arkvo" />
+    <title>Arkvo</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        const key = "arkvo.theme";
+        const valid = ["executive", "command", "calm"];
+        const metaColors = { executive: "#f5f0e8", command: "#1a1a2e", calm: "#f8f9fc" };
+        try {
+          const stored = window.localStorage.getItem(key);
+          const theme = valid.includes(stored) ? stored : "command";
+          const isDark = theme === "command";
+          valid.forEach(t => document.documentElement.classList.toggle("theme-" + t, t === theme));
+          document.documentElement.classList.toggle("dark", isDark);
+          document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", metaColors[theme]);
+        } catch {
+          document.documentElement.classList.add("theme-command", "dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

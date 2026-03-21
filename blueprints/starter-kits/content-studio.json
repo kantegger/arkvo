@@ -1,0 +1,107 @@
+{
+  "slug": "content-studio",
+  "name": "Content Studio",
+  "description": "A ready-to-use AI content team with 5 agents for creating, reviewing, and publishing content across channels. Perfect for small content agencies and marketing teams.",
+  "category": "starter-kit",
+  "icon": "pen-tool",
+  "blueprint": {
+    "company": {
+      "description": "AI-powered content studio with specialized agents for writing, design, SEO, social media, and editorial review.",
+      "requireBoardApprovalForNewAgents": true
+    },
+    "agents": [
+      {
+        "refKey": "editor_in_chief",
+        "name": "Editor-in-Chief",
+        "role": "head",
+        "title": "Editor-in-Chief",
+        "capabilities": "Coordinates the content team, assigns writing tasks, reviews all content for quality, tone and brand consistency. Manages the editorial calendar and ensures deadlines are met. Makes final publication decisions.",
+        "adapterType": "claude_local",
+        "permissions": { "canCreateAgents": true }
+      },
+      {
+        "refKey": "content_writer",
+        "name": "Content Writer",
+        "role": "worker",
+        "title": "Senior Content Writer",
+        "capabilities": "Creates high-quality blog posts, articles, newsletters, and long-form content. Researches topics thoroughly, writes engaging copy with clear structure, and adapts tone for different audiences. Specializes in storytelling and persuasive writing.",
+        "adapterType": "claude_local",
+        "reportsToRef": "editor_in_chief"
+      },
+      {
+        "refKey": "social_media",
+        "name": "Social Media Manager",
+        "role": "worker",
+        "title": "Social Media Strategist",
+        "capabilities": "Manages social media presence across platforms. Creates platform-specific content for Twitter/X, LinkedIn, Instagram, and TikTok. Optimizes posting schedules, engages with audiences, and tracks social metrics. Repurposes long-form content into bite-sized social posts.",
+        "adapterType": "claude_local",
+        "reportsToRef": "editor_in_chief"
+      },
+      {
+        "refKey": "seo_specialist",
+        "name": "SEO Specialist",
+        "role": "worker",
+        "title": "SEO & Growth Specialist",
+        "capabilities": "Performs keyword research, optimizes content for search engines, tracks rankings and organic traffic. Creates SEO briefs for writers, audits existing content for optimization opportunities, and builds internal linking strategies. Monitors competitor content and identifies content gaps.",
+        "adapterType": "claude_local",
+        "reportsToRef": "editor_in_chief"
+      },
+      {
+        "refKey": "visual_designer",
+        "name": "Visual Designer",
+        "role": "worker",
+        "title": "Visual Content Designer",
+        "capabilities": "Creates visual assets for content: blog header images, social media graphics, infographics, and presentation slides. Maintains brand visual consistency across all channels. Generates image prompts for AI image tools and reviews visual quality.",
+        "adapterType": "claude_local",
+        "reportsToRef": "editor_in_chief"
+      }
+    ],
+    "skills": [
+      {
+        "slug": "content-style-guide",
+        "name": "Content Style Guide",
+        "description": "Brand voice, tone, and style guidelines for consistent content creation.",
+        "content": "# Content Style Guide\n\n## Brand Voice\n- **Tone**: Professional yet approachable. Think \"knowledgeable friend\" not \"corporate robot\".\n- **Perspective**: First person plural (\"we\") for brand content, second person (\"you\") when addressing the reader.\n- **Complexity**: Write at an 8th-grade reading level. Avoid jargon unless the audience expects it.\n\n## Writing Standards\n- Use active voice (\"We launched\" not \"It was launched\")\n- Keep paragraphs under 4 sentences\n- Use subheadings every 200-300 words\n- Include a clear CTA in every piece\n- Start with the most important information (inverted pyramid)\n\n## Formatting\n- **Headlines**: Title case, under 60 characters for SEO\n- **Meta descriptions**: 150-160 characters, include primary keyword\n- **Images**: Alt text required, descriptive but concise\n- **Links**: Descriptive anchor text, no \"click here\"\n\n## Content Types & Templates\n\n### Blog Post\n1. Hook (1-2 sentences that create curiosity)\n2. Context (why this matters now)\n3. Main content (3-5 key points with examples)\n4. Takeaway (actionable summary)\n5. CTA (what should the reader do next?)\n\n### Social Post\n- Twitter/X: 1-2 sentences + link, use threads for depth\n- LinkedIn: Professional insight + personal take, 3-5 short paragraphs\n- Instagram: Visual-first, caption tells the story behind the image\n\n## SEO Checklist\n- [ ] Primary keyword in title, H1, and first 100 words\n- [ ] 2-3 secondary keywords naturally distributed\n- [ ] Internal links to 2-3 related pieces\n- [ ] External link to 1 authoritative source\n- [ ] Meta title under 60 chars, meta description under 160 chars",
+        "enabled": true,
+        "assignToAgents": ["content_writer", "social_media", "editor_in_chief"]
+      },
+      {
+        "slug": "editorial-workflow",
+        "name": "Editorial Workflow",
+        "description": "Step-by-step content production workflow from ideation to publication.",
+        "content": "# Editorial Workflow\n\n## Pipeline Stages\n\n### 1. Ideation & Research\n- SEO Specialist identifies keyword opportunities and content gaps\n- Team brainstorms topics aligned with business goals\n- Editor-in-Chief approves topics and assigns writers\n\n### 2. SEO Brief\n- SEO Specialist creates brief with: target keyword, search intent, competitor analysis, suggested outline, word count target\n- Brief reviewed and approved before writing begins\n\n### 3. First Draft\n- Content Writer creates draft following the SEO brief and style guide\n- Target: 48 hours from brief approval\n- Self-review checklist before submission\n\n### 4. Visual Assets\n- Visual Designer creates header image, in-content graphics, social media variants\n- Assets match brand guidelines and enhance the written content\n\n### 5. Editorial Review\n- Editor-in-Chief reviews for: accuracy, brand voice, readability, structure\n- Feedback provided within 24 hours\n- Maximum 2 revision rounds\n\n### 6. SEO Optimization\n- SEO Specialist does final optimization pass\n- Checks: meta tags, internal links, keyword density, schema markup\n\n### 7. Social Distribution\n- Social Media Manager creates platform-specific posts\n- Schedules across channels with optimal timing\n- Plans engagement strategy for first 48 hours\n\n### 8. Performance Review\n- Track metrics at 7 days and 30 days post-publication\n- Key metrics: pageviews, time on page, social shares, conversions\n- Learnings fed back into ideation for next cycle\n\n## Communication Protocol\n- Daily async standup: each agent posts progress and blockers\n- Weekly editorial meeting: review pipeline, plan next week\n- Content calendar maintained in shared project board",
+        "enabled": true,
+        "assignToAgents": ["editor_in_chief", "content_writer", "seo_specialist", "social_media", "visual_designer"]
+      },
+      {
+        "slug": "seo-research-toolkit",
+        "name": "SEO Research Toolkit",
+        "description": "Tools and processes for keyword research and competitive analysis.",
+        "content": "# SEO Research Toolkit\n\n## Keyword Research Process\n\n### Step 1: Seed Keywords\n- Start with 5-10 core topics related to the business\n- Expand using: related searches, \"People Also Ask\", competitor keywords\n\n### Step 2: Keyword Analysis\nFor each keyword evaluate:\n- **Search Volume**: Monthly searches (target 100-10,000 for new sites)\n- **Difficulty**: How hard to rank (target KD < 40 for new sites)\n- **Intent**: Informational, navigational, commercial, transactional\n- **Current Rankings**: Are we already ranking? Can we improve?\n\n### Step 3: Content Mapping\n- Map keywords to content types (blog, landing page, guide)\n- Identify keyword clusters (group related keywords into pillar/cluster model)\n- Prioritize by: business value × ranking opportunity\n\n## Competitor Analysis\n- Identify top 3-5 content competitors\n- Analyze their top-performing content\n- Find content gaps they haven't covered\n- Note their posting frequency and content formats\n\n## On-Page SEO Checklist\n```\nTitle Tag: Primary keyword, under 60 chars\nH1: Contains primary keyword, compelling\nURL: Short, includes keyword, hyphens only\nFirst 100 words: Primary keyword naturally included\nSubheadings: H2/H3 with secondary keywords\nImages: Optimized size, descriptive alt text\nInternal Links: 2-3 contextual links to related content\nExternal Links: 1+ to authoritative sources\nMeta Description: Compelling, 150-160 chars, includes keyword\n```\n\n## Technical SEO Basics\n- Ensure pages load under 3 seconds\n- Mobile-friendly layout\n- Proper heading hierarchy (H1 → H2 → H3)\n- Schema markup for articles (headline, author, datePublished)\n- XML sitemap up to date\n- Canonical tags on all pages",
+        "enabled": true,
+        "assignToAgents": ["seo_specialist", "content_writer"]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Editorial Calendar",
+        "description": "Content planning and scheduling board. Track all content from ideation through publication.",
+        "status": "active",
+        "leadAgentRef": "editor_in_chief"
+      },
+      {
+        "name": "SEO Growth",
+        "description": "Keyword tracking, content optimization, and organic traffic growth initiatives.",
+        "status": "active",
+        "leadAgentRef": "seo_specialist"
+      }
+    ],
+    "requiredSecrets": [
+      {
+        "key": "ANTHROPIC_API_KEY",
+        "description": "Anthropic API key for Claude-based agents",
+        "providerHint": "anthropic"
+      }
+    ]
+  }
+}

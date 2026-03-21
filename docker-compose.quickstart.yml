@@ -1,0 +1,18 @@
+services:
+  arkvo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${ARKVO_PORT:-3100}:3100"
+    environment:
+      HOST: "0.0.0.0"
+      ARKVO_HOME: "/arkvo"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      ARKVO_DEPLOYMENT_MODE: "authenticated"
+      ARKVO_DEPLOYMENT_EXPOSURE: "private"
+      ARKVO_PUBLIC_URL: "${ARKVO_PUBLIC_URL:-http://localhost:3100}"
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET must be set}"
+    volumes:
+      - "${ARKVO_DATA_DIR:-./data/docker-arkvo}:/arkvo"

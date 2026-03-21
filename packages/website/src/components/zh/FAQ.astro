@@ -1,0 +1,52 @@
+---
+const faqs = [
+  {
+    q: "有免费版本吗？",
+    a: "有——试用版完全免费，最多可使用 5 个智能体和 1 个工作空间，无需绑定信用卡。准备好了可以随时升级到专业版或企业版。AI 服务商的 API 密钥由你自行提供，只需为实际使用的 token 付费。",
+  },
+  {
+    q: "是本地运行的吗？",
+    a: "完全本地。桌面端应用在你的电脑上运行服务器和数据库，代码和数据不会离开你的设备——除非你选择部署云端版本。",
+  },
+  {
+    q: "智能体可以做什么？",
+    a: "智能体可以规划任务、编写和重构代码、运行测试、创建子任务，还能与其他智能体协作。它们使用你定义的技能，并在你设定的预算内运行。",
+  },
+  {
+    q: "支持哪些 AI 模型？",
+    a: "所有兼容 OpenAI 或 Anthropic API 的模型——包括 GPT-4o、Claude、DeepSeek，以及通过 Ollama 或 LM Studio 使用的本地模型。",
+  },
+  {
+    q: "可以为团队私有部署吗？",
+    a: "可以。Arkvo 支持带身份验证的云端部署模式，适合团队使用。详细文档可在应用内查看。",
+  },
+];
+---
+
+<section id="faq" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-3xl px-6">
+    <h2 class="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+      常见问题
+    </h2>
+
+    <div class="mt-12 divide-y divide-border">
+      {faqs.map((f) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer items-center justify-between text-left font-medium transition hover:text-primary">
+            {f.q}
+            <svg
+              class="ml-4 h-5 w-5 shrink-0 text-text-dim transition group-open:rotate-45"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </summary>
+          <p class="mt-3 leading-relaxed text-text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

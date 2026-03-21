@@ -1,0 +1,58 @@
+---
+const templates = [
+  { name: "软件工程", icon: "💻" },
+  { name: "产品管理", icon: "📋" },
+  { name: "设计", icon: "🎨" },
+  { name: "市场营销", icon: "📢" },
+  { name: "销售", icon: "🤝" },
+  { name: "客户支持", icon: "🎧" },
+  { name: "数据分析", icon: "📊" },
+  { name: "测试 & QA", icon: "🧪" },
+  { name: "DevOps", icon: "⚙️" },
+  { name: "增长", icon: "📈" },
+  { name: "AI / ML", icon: "🤖" },
+  { name: "咨询", icon: "💼" },
+  { name: "移动开发", icon: "📱" },
+  { name: "空间计算", icon: "🥽" },
+  { name: "安全合规", icon: "🔒" },
+  { name: "内容工作室", icon: "✍️" },
+  { name: "项目管理", icon: "🗂️" },
+];
+---
+
+<section id="templates" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        17 套模板，87 项技能，开箱即用
+      </h2>
+      <p class="mt-4 text-lg text-text-muted max-w-2xl mx-auto">
+        每套模板包含预配置的智能体团队、专业技能、项目与目标。选择模板，AI 公司即刻运转。
+      </p>
+    </div>
+
+    <div class="mt-12 flex flex-wrap justify-center gap-3">
+      {templates.map((t) => (
+        <span class="inline-flex items-center gap-2 rounded-full border border-border bg-bg-card px-4 py-2 text-sm font-medium transition hover:border-border-hover hover:bg-bg-card-hover">
+          <span>{t.icon}</span>
+          <span>{t.name}</span>
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-3 text-center">
+      <div class="rounded-2xl border border-border bg-bg-card p-6">
+        <div class="text-3xl font-bold text-primary">17</div>
+        <div class="mt-1 text-sm text-text-muted">行业模板</div>
+      </div>
+      <div class="rounded-2xl border border-border bg-bg-card p-6">
+        <div class="text-3xl font-bold text-primary">87</div>
+        <div class="mt-1 text-sm text-text-muted">内置技能</div>
+      </div>
+      <div class="rounded-2xl border border-border bg-bg-card p-6">
+        <div class="text-3xl font-bold text-primary">2</div>
+        <div class="mt-1 text-sm text-text-muted">语言（英文 / 中文）</div>
+      </div>
+    </div>
+  </div>
+</section>

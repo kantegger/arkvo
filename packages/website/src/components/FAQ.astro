@@ -1,0 +1,52 @@
+---
+const faqs = [
+  {
+    q: "Is there a free version?",
+    a: "Yes — the Trial tier is completely free with up to 5 agents and 1 workspace. No credit card required. When you're ready for more, upgrade to Pro or Enterprise. You bring your own AI provider API keys, so you only pay for the tokens you use.",
+  },
+  {
+    q: "Does it run locally?",
+    a: "Completely. The desktop app runs a local server and database on your machine. Your code and data never leave your computer unless you choose to deploy the cloud version.",
+  },
+  {
+    q: "What can agents do?",
+    a: "Agents can plan tasks, write and refactor code, run tests, create subtasks, and collaborate with other agents. They use skills you define and operate within budgets you set.",
+  },
+  {
+    q: "Which AI models are supported?",
+    a: "Any model accessible via OpenAI-compatible or Anthropic APIs — including GPT-4o, Claude, DeepSeek, and local models through Ollama or LM Studio.",
+  },
+  {
+    q: "Can I self-host Arkvo for my team?",
+    a: "Yes. Arkvo supports an authenticated cloud deployment mode for teams. Documentation is available in the app.",
+  },
+];
+---
+
+<section id="faq" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-3xl px-6">
+    <h2 class="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+      Frequently Asked Questions
+    </h2>
+
+    <div class="mt-12 divide-y divide-border">
+      {faqs.map((f) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer items-center justify-between text-left font-medium transition hover:text-primary">
+            {f.q}
+            <svg
+              class="ml-4 h-5 w-5 shrink-0 text-text-dim transition group-open:rotate-45"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </summary>
+          <p class="mt-3 leading-relaxed text-text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

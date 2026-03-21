@@ -1,0 +1,40 @@
+---
+const steps = [
+  {
+    number: "1",
+    title: "Define outcomes",
+    description: "Set the mission and goals. Templates make it a one‑minute setup.",
+  },
+  {
+    number: "2",
+    title: "Launch teams",
+    description: "Deploy agents with budgets and guardrails. Work starts immediately.",
+  },
+  {
+    number: "3",
+    title: "Approve & ship",
+    description: "Review decisions, unblock work, and deliver with confidence.",
+  },
+];
+---
+
+<section id="steps" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Your delivery loop in 3 steps</h2>
+      <p class="mt-4 text-lg text-text-muted">Clarity first, execution second.</p>
+    </div>
+
+    <div class="mt-16 grid gap-8 sm:grid-cols-3">
+      {steps.map((s) => (
+        <div class="relative text-center">
+          <div class="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-bg-card text-2xl font-bold text-primary">
+            {s.number}
+          </div>
+          <h3 class="text-lg font-semibold">{s.title}</h3>
+          <p class="mt-2 leading-relaxed text-text-muted">{s.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

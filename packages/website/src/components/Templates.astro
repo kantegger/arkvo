@@ -1,0 +1,58 @@
+---
+const templates = [
+  { name: "Engineering", icon: "💻" },
+  { name: "Product", icon: "📋" },
+  { name: "Design", icon: "🎨" },
+  { name: "Marketing", icon: "📢" },
+  { name: "Sales", icon: "🤝" },
+  { name: "Support", icon: "🎧" },
+  { name: "Analytics", icon: "📊" },
+  { name: "Testing & QA", icon: "🧪" },
+  { name: "DevOps", icon: "⚙️" },
+  { name: "Growth", icon: "📈" },
+  { name: "AI / ML", icon: "🤖" },
+  { name: "Consulting", icon: "💼" },
+  { name: "Mobile", icon: "📱" },
+  { name: "Spatial Computing", icon: "🥽" },
+  { name: "Security", icon: "🔒" },
+  { name: "Content Studio", icon: "✍️" },
+  { name: "Project Mgmt", icon: "🗂️" },
+];
+---
+
+<section id="templates" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        17 templates. 87 skills. Ready on day one.
+      </h2>
+      <p class="mt-4 text-lg text-text-muted max-w-2xl mx-auto">
+        Every template ships with a pre-configured team of agents, specialized skills, projects, and goals. Pick a template, and your AI company is operational in seconds.
+      </p>
+    </div>
+
+    <div class="mt-12 flex flex-wrap justify-center gap-3">
+      {templates.map((t) => (
+        <span class="inline-flex items-center gap-2 rounded-full border border-border bg-bg-card px-4 py-2 text-sm font-medium transition hover:border-border-hover hover:bg-bg-card-hover">
+          <span>{t.icon}</span>
+          <span>{t.name}</span>
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-3 text-center">
+      <div class="rounded-2xl border border-border bg-bg-card p-6">
+        <div class="text-3xl font-bold text-primary">17</div>
+        <div class="mt-1 text-sm text-text-muted">Industry templates</div>
+      </div>
+      <div class="rounded-2xl border border-border bg-bg-card p-6">
+        <div class="text-3xl font-bold text-primary">87</div>
+        <div class="mt-1 text-sm text-text-muted">Built-in skills</div>
+      </div>
+      <div class="rounded-2xl border border-border bg-bg-card p-6">
+        <div class="text-3xl font-bold text-primary">2</div>
+        <div class="mt-1 text-sm text-text-muted">Languages (EN / 中文)</div>
+      </div>
+    </div>
+  </div>
+</section>

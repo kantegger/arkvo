@@ -1,0 +1,40 @@
+---
+const steps = [
+  {
+    number: "1",
+    title: "定义结果",
+    description: "明确方向与目标，模板化一键完成。",
+  },
+  {
+    number: "2",
+    title: "启动团队",
+    description: "部署智能体与预算护栏，立即开工。",
+  },
+  {
+    number: "3",
+    title: "审批交付",
+    description: "审批关键决策，快速清除阻塞并交付成果。",
+  },
+];
+---
+
+<section id="steps" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">三步形成交付闭环</h2>
+      <p class="mt-4 text-lg text-text-muted">先有清晰，再有执行。</p>
+    </div>
+
+    <div class="mt-16 grid gap-8 sm:grid-cols-3">
+      {steps.map((s) => (
+        <div class="relative text-center">
+          <div class="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-bg-card text-2xl font-bold text-primary">
+            {s.number}
+          </div>
+          <h3 class="text-lg font-semibold">{s.title}</h3>
+          <p class="mt-2 leading-relaxed text-text-muted">{s.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

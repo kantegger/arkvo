@@ -1,0 +1,57 @@
+{
+  "name": "arkvo",
+  "version": "1.0.0",
+  "description": "Arkvo CLI — orchestrate AI agent teams to run a business",
+  "type": "module",
+  "bin": {
+    "arkvo": "./dist/index.js"
+  },
+  "keywords": [
+    "arkvo",
+    "ai",
+    "agents",
+    "orchestration",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kantegger/arkvo.git",
+    "directory": "cli"
+  },
+  "homepage": "https://github.com/kantegger/arkvo",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "node --input-type=module -e \"import esbuild from 'esbuild'; import config from './esbuild.config.mjs'; await esbuild.build(config);\" && chmod +x dist/index.js",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.10.0",
+    "@arkvo/adapter-claude-local": "workspace:*",
+    "@arkvo/adapter-codex-local": "workspace:*",
+    "@arkvo/adapter-cursor-local": "workspace:*",
+    "@arkvo/adapter-opencode-local": "workspace:*",
+    "@arkvo/adapter-pi-local": "workspace:*",
+    "@arkvo/adapter-openclaw-gateway": "workspace:*",
+    "@arkvo/adapter-utils": "workspace:*",
+    "@arkvo/db": "workspace:*",
+    "@arkvo/server": "workspace:*",
+    "@arkvo/shared": "workspace:*",
+    "drizzle-orm": "0.38.4",
+    "dotenv": "^17.0.1",
+    "commander": "^13.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

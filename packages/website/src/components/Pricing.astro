@@ -1,0 +1,112 @@
+---
+const plans = [
+  {
+    name: "Beta",
+    price: "Free",
+    period: "",
+    description: "Public beta access for individuals and early adopters.",
+    features: [
+      "Up to 5 agents",
+      "1 company workspace",
+      "All core features",
+      "Community support",
+    ],
+    cta: "Download Beta",
+    ctaHref: "#download",
+    highlight: false,
+  },
+  {
+    name: "Team",
+    price: "S$99",
+    period: "/year",
+    description: "For small teams that need ongoing releases and support.",
+    features: [
+      "Up to 50 agents",
+      "5 company workspaces",
+      "All core features",
+      "Updates during license",
+      "Priority support",
+    ],
+    cta: "Request Access",
+    ctaHref: "mailto:sales@arkvo.app?subject=Arkvo%20Team%20Access",
+    highlight: true,
+  },
+  {
+    name: "Enterprise",
+    price: "Custom",
+    period: "",
+    description: "For organizations that need scale, control, and dedicated support.",
+    features: [
+      "Unlimited agents",
+      "Unlimited workspaces",
+      "Self-hosted / cloud deployment",
+      "SSO & team management",
+      "Dedicated support & onboarding",
+      "Custom integrations",
+    ],
+    cta: "Contact Sales",
+    ctaHref: "mailto:sales@arkvo.app?subject=Arkvo%20Enterprise%20Inquiry",
+    highlight: false,
+  },
+];
+---
+
+<section id="pricing" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Access & licensing</h2>
+      <p class="mt-4 text-lg text-text-muted">
+        Start free during beta. Upgrade when you need scale and support.
+      </p>
+    </div>
+
+    <div class="mt-16 grid gap-6 sm:grid-cols-3">
+      {plans.map((p) => (
+        <div
+          class:list={[
+            "relative flex flex-col rounded-2xl border p-8 transition",
+            p.highlight
+              ? "border-primary bg-primary/[0.04] shadow-lg shadow-primary/10"
+              : "border-border bg-bg-card hover:border-border-hover",
+          ]}
+        >
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold">{p.name}</h3>
+            <div class="mt-3 flex items-baseline gap-1">
+              <span class="text-4xl font-bold tracking-tight">{p.price}</span>
+              {p.period && <span class="text-text-muted">{p.period}</span>}
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">{p.description}</p>
+          </div>
+
+          <ul class="mb-8 flex-1 space-y-3 text-sm">
+            {p.features.map((f) => (
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                <span class="text-text-muted">{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={p.ctaHref}
+            class:list={[
+              "block rounded-xl py-3 text-center text-sm font-semibold transition",
+              p.highlight
+                ? "bg-primary text-white shadow-md shadow-primary/25 hover:bg-primary-hover"
+                : "border border-border bg-bg-card text-text hover:border-border-hover hover:bg-bg-card-hover",
+            ]}
+          >
+            {p.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-8 text-center text-xs text-text-dim">
+      All paid licenses include version updates and support for the duration of the license. You bring your own AI provider API keys.
+    </p>
+  </div>
+</section>
